@@ -1,7 +1,7 @@
 {
   "name": "us-surnames",
   "title": "US Surnames in the 2020 Census, by Race and Hispanic Origin",
-  "description": "Smith is still America's most common surname, held by 2.4 million people in 2020, but six of the 20 most common are mostly Hispanic names, from Garcia (6th) to Gonzalez, and Nguyen (29th) is the most common Asian surname. Every surname held by at least 92 people in the 2020 Census, 156,621 in all, with how many people of each race and Hispanic origin have it, from the US Census Bureau.",
+  "description": "Smith is still America's most common surname, held by 2.4 million people in 2020, but six of the 20 most common are mostly Hispanic names, from Garcia (6th) to Gonzalez, and Nguyen (29th) is the most common surname held mostly by Asian Americans. Every surname held by at least 92 people in the 2020 Census, 156,621 in all, with how many people of each race and Hispanic origin have it, from the US Census Bureau.",
   "licenses": [
     {
       "name": "US-PD",
@@ -131,6 +131,10 @@
           {
             "calculate": "datum.surname[0] + lower(substring(datum.surname, 1))",
             "as": "Name"
+          },
+          {
+            "calculate": "indexof(['White','Black','Hispanic','Asian or Pacific Islander','American Indian or Alaska Native','Two or more races'], datum.Group)",
+            "as": "ord"
           }
         ],
         "mark": {
@@ -186,7 +190,8 @@
             }
           },
           "order": {
-            "field": "k"
+            "field": "ord",
+            "type": "quantitative"
           },
           "tooltip": [
             {

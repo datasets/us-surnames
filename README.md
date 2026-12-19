@@ -10,7 +10,7 @@ Smith is still America's most common surname, held by 2.4 million people in the 
 
 - `data/surnames.csv`: one row per surname held by at least 92 people: its rank, the number of people, people per 100,000 and the cumulative share, and the number of people with the name who are non-Hispanic white, Black, American Indian or Alaska Native, Asian or Pacific Islander, or of two or more races, and Hispanic (of any race).
 
-The counts cover people in the 2020 Census who gave a last name. Another 36 million people have surnames held by fewer than 92 people, which the Census Bureau groups as "all other names" and which are left out here. Race and Hispanic origin are as people reported them in the census. The Census Bureau protects privacy by adding statistical noise to 2020 Census results, so small counts are approximate.
+The counts cover people in the 2020 Census who gave a last name. Another 36 million people have surnames held by fewer than 92 people, which the Census Bureau groups as "all other names" and which are left out here. Race and Hispanic origin are as people reported them in the census. The Census Bureau protects privacy by adding statistical noise to 2020 Census results (it also publishes a version of this list before negative counts were removed), so small counts are approximate.
 
 ## Source and licence
 
