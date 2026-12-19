@@ -104,7 +104,11 @@
         "height": 460,
         "transform": [
           {
-            "filter": "toNumber(datum.rank) <= 20"
+            "calculate": "toNumber(datum.rank)",
+            "as": "r"
+          },
+          {
+            "filter": "datum.r <= 20"
           },
           {
             "fold": [
@@ -145,7 +149,7 @@
             "field": "Name",
             "type": "nominal",
             "sort": {
-              "field": "rank",
+              "field": "r",
               "op": "min"
             },
             "axis": {
