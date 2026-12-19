@@ -1,0 +1,209 @@
+{
+  "name": "us-surnames",
+  "title": "US Surnames in the 2020 Census, by Race and Hispanic Origin",
+  "description": "Smith is still America's most common surname, held by 2.4 million people in 2020, but six of the 20 most common are mostly Hispanic names, from Garcia (6th) to Gonzalez, and Nguyen (29th) is the most common Asian surname. Every surname held by at least 92 people in the 2020 Census, 156,621 in all, with how many people of each race and Hispanic origin have it, from the US Census Bureau.",
+  "licenses": [
+    {
+      "name": "US-PD",
+      "path": "https://www.census.gov/about/policies/open-gov/open-data.html",
+      "title": "Public domain: a work of the US federal government (US Census Bureau)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Census Bureau, Frequently Occurring Last Names in the 2020 Census by Race and Hispanic Origin",
+      "path": "https://www2.census.gov/topics/genealogy/2020surnames/Names2020_LastNames_RaceHispanic.xlsx"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-19"
+  },
+  "resources": [
+    {
+      "name": "surnames",
+      "path": "data/surnames.csv",
+      "title": "Surnames held by at least 92 people in the 2020 Census",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "surname"
+        ],
+        "fields": [
+          {
+            "name": "surname",
+            "type": "string",
+            "description": "Last name, in capitals as published."
+          },
+          {
+            "name": "rank",
+            "type": "integer",
+            "description": "Rank by number of people (tied names share a rank)."
+          },
+          {
+            "name": "count",
+            "type": "integer",
+            "description": "Number of people with the surname."
+          },
+          {
+            "name": "per_100000",
+            "type": "number",
+            "description": "People with the surname per 100,000 people counted."
+          },
+          {
+            "name": "cumulative_per_100000",
+            "type": "number",
+            "description": "People with this or a more common surname per 100,000 people counted."
+          },
+          {
+            "name": "white",
+            "type": "integer",
+            "description": "Non-Hispanic people of the white race alone with the surname."
+          },
+          {
+            "name": "black",
+            "type": "integer",
+            "description": "Non-Hispanic Black or African American alone."
+          },
+          {
+            "name": "american_indian_alaska_native",
+            "type": "integer",
+            "description": "Non-Hispanic American Indian and Alaska Native alone."
+          },
+          {
+            "name": "asian_pacific_islander",
+            "type": "integer",
+            "description": "Non-Hispanic Asian, Native Hawaiian and Other Pacific Islander alone."
+          },
+          {
+            "name": "two_or_more_races",
+            "type": "integer",
+            "description": "Non-Hispanic, two or more races."
+          },
+          {
+            "name": "hispanic",
+            "type": "integer",
+            "description": "Hispanic or Latino, of any race."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "top20",
+      "title": "Six of America's 20 most common surnames are mostly Hispanic names",
+      "description": "The 20 most common surnames in the 2020 Census, by the race and Hispanic origin of the people who hold them, per cent (US Census Bureau).",
+      "resources": [
+        "surnames"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 460,
+        "transform": [
+          {
+            "filter": "toNumber(datum.rank) <= 20"
+          },
+          {
+            "fold": [
+              "white",
+              "black",
+              "hispanic",
+              "asian_pacific_islander",
+              "american_indian_alaska_native",
+              "two_or_more_races"
+            ],
+            "as": [
+              "k",
+              "v"
+            ]
+          },
+          {
+            "calculate": "100 * toNumber(datum.v) / toNumber(datum.count)",
+            "as": "pct"
+          },
+          {
+            "calculate": "{'white':'White','black':'Black','hispanic':'Hispanic','asian_pacific_islander':'Asian or Pacific Islander','american_indian_alaska_native':'American Indian or Alaska Native','two_or_more_races':'Two or more races'}[datum.k]",
+            "as": "Group"
+          },
+          {
+            "calculate": "datum.surname[0] + lower(substring(datum.surname, 1))",
+            "as": "Name"
+          }
+        ],
+        "mark": {
+          "type": "bar"
+        },
+        "encoding": {
+          "y": {
+            "field": "Name",
+            "type": "nominal",
+            "sort": {
+              "field": "rank",
+              "op": "min"
+            },
+            "axis": {
+              "title": null
+            }
+          },
+          "x": {
+            "field": "pct",
+            "type": "quantitative",
+            "stack": "zero",
+            "scale": {
+              "domain": [
+                0,
+                100
+              ]
+            },
+            "axis": {
+              "title": "Share of people with the surname (%)"
+            }
+          },
+          "color": {
+            "field": "Group",
+            "type": "nominal",
+            "title": null,
+            "scale": {
+              "domain": [
+                "White",
+                "Black",
+                "Hispanic",
+                "Asian or Pacific Islander",
+                "American Indian or Alaska Native",
+                "Two or more races"
+              ],
+              "range": [
+                "#9ca3af",
+                "#111827",
+                "#c2410c",
+                "#0f766e",
+                "#7c3aed",
+                "#d1d5db"
+              ]
+            }
+          },
+          "order": {
+            "field": "k"
+          },
+          "tooltip": [
+            {
+              "field": "Name"
+            },
+            {
+              "field": "Group"
+            },
+            {
+              "field": "pct",
+              "type": "quantitative",
+              "format": ".0f",
+              "title": "%"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
