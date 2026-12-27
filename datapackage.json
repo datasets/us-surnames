@@ -92,6 +92,133 @@
   ],
   "views": [
     {
+      "name": "presidents-names",
+      "title": "Most Americans named Washington, Jefferson or Jackson are Black",
+      "description": "Share of people with each president's surname who are Black, 2020 Census. Fourteen presidential names shown.",
+      "resources": [
+        "surnames"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 400,
+        "transform": [
+          {
+            "filter": "indexof(['WASHINGTON', 'JEFFERSON', 'JACKSON', 'POLK', 'MADISON', 'GRANT', 'JOHNSON', 'CARTER', 'FORD', 'WILSON', 'ADAMS', 'KENNEDY', 'LINCOLN', 'TRUMP'], datum.surname) >= 0"
+          },
+          {
+            "calculate": "100 * toNumber(datum.black) / toNumber(datum.count)",
+            "as": "pct"
+          },
+          {
+            "calculate": "datum.surname[0] + lower(substring(datum.surname, 1))",
+            "as": "Name"
+          },
+          {
+            "calculate": "format(datum.pct, '.0f') + '%'",
+            "as": "lbl"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "bar",
+              "height": {
+                "band": 0.72
+              }
+            },
+            "encoding": {
+              "y": {
+                "field": "Name",
+                "type": "nominal",
+                "sort": {
+                  "field": "pct",
+                  "op": "max",
+                  "order": "descending"
+                },
+                "axis": {
+                  "title": null,
+                  "ticks": false,
+                  "domain": false,
+                  "labelFontSize": 13,
+                  "labelLimit": 300
+                }
+              },
+              "x": {
+                "field": "pct",
+                "type": "quantitative",
+                "axis": null,
+                "scale": {
+                  "domain": [
+                    0,
+                    100
+                  ]
+                }
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.pct > 50",
+                  "value": "#f97316"
+                },
+                "value": "#9ca3af"
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 5,
+              "fontSize": 13,
+              "fontWeight": "bold",
+              "color": "#111827"
+            },
+            "encoding": {
+              "y": {
+                "field": "Name",
+                "type": "nominal",
+                "sort": {
+                  "field": "pct",
+                  "op": "max",
+                  "order": "descending"
+                },
+                "axis": {
+                  "title": null,
+                  "ticks": false,
+                  "domain": false,
+                  "labelFontSize": 13,
+                  "labelLimit": 300
+                }
+              },
+              "x": {
+                "field": "pct",
+                "type": "quantitative",
+                "axis": null,
+                "scale": {
+                  "domain": [
+                    0,
+                    100
+                  ]
+                }
+              },
+              "text": {
+                "field": "lbl"
+              }
+            }
+          }
+        ],
+        "config": {
+          "axis": {
+            "labelFontSize": 12,
+            "titleFontSize": 12
+          },
+          "view": {
+            "stroke": null
+          }
+        }
+      }
+    },
+    {
       "name": "top20",
       "title": "Six of America's 20 most common surnames are mostly Hispanic names",
       "description": "The 20 most common surnames in the 2020 Census, by the race and Hispanic origin of the people who hold them, per cent (US Census Bureau).",
